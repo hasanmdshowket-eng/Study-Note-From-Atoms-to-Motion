@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Note: From Atoms to Motion – Grade 4 Science</title>
+    <style>
+        /* Print-friendly CSS with page breaks */
+        @media print {
+            @page {
+                size: A4;
+                margin: 2cm;
+                @bottom-right {
+                    content: "Page " counter(page) " of " counter(pages);
+                    font-family: 'Times New Roman', serif;
+                    font-size: 10pt;
+                }
+            }
+            
+            body {
+                counter-reset: page;
+            }
+            
+            .page-break {
+                page-break-after: always;
+                break-after: page;
+            }
+            
+            .avoid-break {
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+            
+            .cover-page, .section {
+                page-break-after: always;
+                break-after: page;
+            }
+            
+            .no-break {
+                page-break-before: avoid;
+                page-break-after: avoid;
+            }
+        }
+        
+        /* Screen styling */
+        body {
+            font-family: 'Times New Roman', serif;
+            font-size: 12pt;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: #f8f9fa;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .container {
+            max-width: 210mm;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        /* Cover Page */
+        .cover-page {
+            height: 297mm;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cover-page::before {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            top: -150px;
+            right: -150px;
+        }
+        
+        .cover-page::after {
+            content: "";
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            bottom: -100px;
+            left: -100px;
+        }
+        
+        .cover-title {
+            font-size: 32pt;
+            font-weight: bold;
+            margin-bottom: 10px;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .cover-subtitle {
+            font-size: 18pt;
+            margin-bottom: 30px;
+            z-index: 1;
+            opacity: 0.9;
+        }
+        
+        .teacher-box {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid rgba(255,255,255,0.3);
+            z-index: 1;
+            max-width: 80%;
+        }
+        
+        .teacher-name {
+            font-size: 20pt;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+        
+        .instructions {
+            text-align: left;
+            font-size: 11pt;
+            line-height: 1.5;
+        }
+        
+        .instructions h4 {
+            color: #ffd700;
+            margin-bottom: 10px;
+            font-size: 13pt;
+        }
+        
+        .instructions ul {
+            margin: 5px 0;
+            padding-left: 20px;
+        }
+        
+        /* Section Headers */
+        .section {
+            padding: 30px;
+            min-height: 297mm;
+        }
+        
+        .section-header {
+            background: linear-gradient(90deg, #3498db, #2c3e50);
+            color: white;
+            padding: 20px;
+            margin: -30px -30px 30px -30px;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            font-size: 24pt;
+            font-weight: bold;
+            margin: 0;
+        }
+        
+        .section-subtitle {
+            font-size: 14pt;
+            margin: 5px 0 0 0;
+            opacity: 0.9;
+        }
+        
+        /* Content Styling */
+        h1, h2, h3 {
+            color: #2c3e50;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+        
+        h1 {
+            font-size: 20pt;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 5px;
+        }
+        
+        h2 {
+            font-size: 16pt;
+            color: #34495e;
+        }
+        
+        h3 {
+            font-size: 14pt;
+            color: #7f8c8d;
+        }
+        
+        /* Paragraphs */
+        p {
+            margin-bottom: 12px;
+            text-align: justify;
+            hyphen: auto;
+        }
+        
+        /* Callout boxes */
+        .callout {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            border-left: 5px solid #2196f3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .callout h4 {
+            color: #1565c0;
+            margin-top: 0;
+        }
+        
+        .key-concept {
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            border-left: 5px solid #ff9800;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+        
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        tr:hover {
+            background: #e3f2fd;
+        }
+        
+        /* Figures and Diagrams */
+        .figure {
+            background: white;
+            border: 2px solid #bdc3c7;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .figure-caption {
+            font-style: italic;
+            font-size: 10pt;
+            color: #7f8c8d;
+            margin-top: 10px;
+            text-align: center;
+        }
+        
+        /* Lists */
+        ul, ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        /* Footer */
+        .footer {
+            margin-top: 40px;
+            padding: 20px;
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            font-size: 10pt;
+            border-radius: 10px 10px 0 0;
+        }
+        
+        /* Icons */
+        .icon {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+        
+        /* Page number for screen view */
+        .page-number {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #3498db;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 10pt;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        
+        @media print {
+            .page-number {
+                display: none;
+            }
+        }
+        
+        /* Decorative elements */
+        .deco-shape {
+            position: absolute;
+            opacity: 0.05;
+            z-index: -1;
+        }
+        
+        .circle {
+            border-radius: 50%;
+        }
+        
+        .triangle {
+            width: 0;
+            height: 0;
+            border-style: solid;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <!-- PAGE 1: COVER PAGE -->
+        <div class="cover-page page-break">
+            <div class="deco-shape circle" style="width: 200px; height: 200px; background: #fff; top: 50px; left: 50px;"></div>
+            <div class="deco-shape circle" style="width: 150px; height: 150px; background: #fff; bottom: 100px; right: 100px;"></div>
+            
+            <h1 class="cover-title">Study Note: From Atoms to Motion</h1>
+            <h2 class="cover-subtitle">Bridging Physical and Life Sciences in Grade 4</h2>
+            
+            <div class="teacher-box">
+                <div class="teacher-name">Teacher: MD Showket Hasan, SMBP</div>
+                <div class="instructions">
+                    <h4>📖 Instructions for Students:</h4>
+                    <ul>
+                        <li>Read this study note thoroughly before the Asian Science Olympiad Exam</li>
+                        <li>Focus on understanding the connections between concepts, not just memorization</li>
+                        <li>Pay special attention to the "Great Divide" concept and how it's resolved</li>
+                        <li>Practice with the sample questions at the end of each section</li>
+                        <li>Use the provided tables and diagrams as visual study aids</li>
+                        <li>Review the "Key Takeaways" boxes for quick revision</li>
+                    </ul>
+                    
+                    <h4>🎯 Learning Objectives:</h4>
+                    <ul>
+                        <li>Differentiate between atoms (non-living) and cells (living)</li>
+                        <li>Explain how atoms hierarchically assemble into cells</li>
+                        <li>Classify forces and predict their effects on motion</li>
+                        <li>Apply scientific reasoning to solve analytical problems</li>
+                    </ul>
+                    
+                    <h4>⏱️ Recommended Study Time:</h4>
+                    <ul>
+                        <li>First Reading: 45 minutes (understanding concepts)</li>
+                        <li>Second Reading: 30 minutes (reviewing tables and diagrams)</li>
+                        <li>Practice Questions: 45 minutes</li>
+                        <li>Total Study Time: 2 hours</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="margin-top: 40px; font-size: 14pt; z-index: 1;">
+                <strong>Asian Science Olympiad Thailand</strong><br>
+                Grade 4 Science Curriculum
+            </div>
+        </div>
+
+        <!-- PAGE 2: EXECUTIVE SUMMARY -->
+        <div class="section page-break">
+            <div class="section-header">
+                <h1 class="section-title">Executive Summary</h1>
+                <p class="section-subtitle">Core Curriculum Integration Framework</p>
+            </div>
+            
+            <div class="callout">
+                <h4>🧭 Study Focus</h4>
+                <p>This study note synthesizes core concepts from the Grade 4 science curriculum "Building Blocks and Interactions," addressing a critical misconception that fragments scientific understanding: the artificial separation between physical and life sciences (the "Great Divide").</p>
+            </div>
+            
+            <p>We present an integrated framework where <strong>atoms</strong> (the non-living building blocks of all matter) hierarchically assemble into <strong>cells</strong> (the smallest living units), whose interactions are governed by <strong>forces</strong>. This progression—from static structure to dynamic interaction—mirrors both the curriculum's pedagogical sequence and the empirical reality that life emerges from and operates within physical laws.</p>
+            
+            <div class="key-concept">
+                <h4>Key Pedagogical Strategy</h4>
+                <p>The note employs strategic repetition with progressive deepening, anticipates common knowledge gaps through the narrative device of "Dimitri's Mix-Up," and provides assessment-ready frameworks for mastery.</p>
+            </div>
+            
+            <div style="margin: 30px 0;">
+                <h3>Integrative Concept Map</h3>
+                <div class="figure avoid-break">
+                    <pre style="font-family: 'Courier New', monospace; font-size: 10pt; line-height: 1.4; background: #f8f9fa; padding: 15px; border-radius: 5px;">
+┌─────────────────────────────────────────────────────────────┐
+│                     EVERYTHING IS MATTER                     │
+│                      (Made of ATOMS)                         │
+└──────────────────────┬──────────────────────────────────────┘
+                       │
+        ┌──────────────┴──────────────┐
+        │                             │
+┌───────▼────────┐            ┌──────▼──────┐
+│  NON-LIVING    │            │   LIVING    │
+│   (Rocks, Air) │            │   (Cells)   │
+└───────┬────────┘            └──────┬──────┘
+        │                             │
+        │   CELLS ARE BUILT FROM ATOMS   │
+        │   (Hierarchical Organization)  │
+        │                             │
+        └──────────────┬───────────────┘
+                       │
+              ┌────────▼────────┐
+              │   FORCES ACT    │
+              │ (Pushes/Pulls)  │
+              │   ON ALL LEVELS │
+              └─────────────────┘
+                    </pre>
+                    <p class="figure-caption">Figure 1: Integrated Concept Map showing the curriculum's unified approach to physical and life sciences.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 3: SECTION 1.0 -->
+        <div class="section page-break">
+            <div class="section-header">
+                <h1 class="section-title">1.0 The Atomic Foundation</h1>
+                <p class="section-subtitle">Non-Living Building Blocks of Everything</p>
+            </div>
+            
+            <h2>1.1 Establishing the Foundation</h2>
+            <p>We begin our investigation with atoms not as an abstraction, but as the empirical starting point for all subsequent biological complexity. This sequencing is strategic: students must first grasp that <strong>all matter</strong>—from granite bedrock to human tissue—shares a common, non-living substrate before they can appreciate how living systems architecturally organize that substrate.</p>
+            
+            <p>An <strong>atom</strong> is the smallest unit of matter that retains all the chemical properties of an element. Critically, and this cannot be overstated: <strong>atoms are not alive</strong>. This non-negotiable fact serves as the cornerstone for dismantling the "Great Divide" misconception later in our analysis.</p>
+            
+            <div class="callout">
+                <h4>⚠️ Critical Distinction</h4>
+                <p>The non-living status of atoms is the foundational concept that prevents confusion when comparing them to living cells. Memorize this: <strong>Atoms = Non-living; Cells = Living</strong>.</p>
+            </div>
+            
+            <h2>1.2 Atomic Structure and Function (Grade-Appropriate Framework)</h2>
+            <p>For our analytical purposes at the Grade 4 level, we operationalize atomic structure as follows:</p>
+            
+            <ul>
+                <li><strong>Nucleus</strong>: The central core containing protons (positively charged) and neutrons (neutral charge)</li>
+                <li><strong>Electron Cloud</strong>: The outer region containing electrons (negatively charged) in orbit</li>
+            </ul>
+            
+            <p><strong>Primary Functions of Atoms</strong> (expressed in active voice to emphasize agency):</p>
+            <ol>
+                <li><strong>Molecular Formation</strong>: Atoms actively combine with other atoms to construct more complex structures called <strong>molecules</strong>. We exemplify this with the canonical water molecule (H₂O), where two hydrogen atoms bond with one oxygen atom.</li>
+                <li><strong>Chemical Reaction Mediation</strong>: All chemical reactions—from the oxidation of iron (rusting) to the metabolic pathways inside living organisms—represent fundamental interactions between atoms.</li>
+                <li><strong>Elemental Identity Conservation</strong>: An atom of gold always retains the properties of gold, providing immutable identity to elements.</li>
+            </ol>
+            
+            <div class="figure avoid-break">
+                <table style="width: 100%;">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Operational Definition</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Status</strong></td>
+                            <td>Non-living (abiotic)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Compositional Scope</strong></td>
+                            <td>ALL matter (abiotic and biotic)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Key Property</strong></td>
+                            <td>Retains elemental chemical identity</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Educational Significance</strong></td>
+                            <td>Prerequisite concept for understanding cellular composition</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="figure-caption">Table 1: Atomic Characteristics at Grade 4 Level</p>
+            </div>
+        </div>
+
+        <!-- PAGE 4: SECTION 2.0 -->
+        <div class="section page-break">
+            <div class="section-header">
+                <h1 class="section-title">2.0 The Cellular Level</h1>
+                <p class="section-subtitle">The Smallest Unit of Life</p>
+            </div>
+            
+            <h2>2.1 Defining Life at Its Minimal Scale</h2>
+            <p>Transitioning from abiotic to biotic organization, we encounter the <strong>cell</strong>, defined as the smallest unit of life and the basic structural, functional, and biological unit of all known living organisms. This is not merely a smaller version of an atom; it represents an <strong>emergent property</strong>—life itself arising from non-living components organized with sufficient complexity.</p>
+            
+            <h2>2.2 Cell Theory: The Unifying Framework</h2>
+            <p>Our modern understanding rests on three non-negotiable principles:</p>
+            <ol>
+                <li><strong>Universality</strong>: All living things are composed of one or more cells</li>
+                <li><strong>Fundamental Unit</strong>: Cells constitute the basic unit of structure and function in living organisms</li>
+                <li><strong>Biogenesis</strong>: All cells arise from pre-existing cells (challenging spontaneous generation misconceptions)</li>
+            </ol>
+            
+            <div class="key-concept">
+                <h4>📋 Memorization Aid</h4>
+                <p>Remember the "Three A's" of Cell Theory: <strong>All</strong> living things, <strong>Always</strong> the basic unit, <strong>Arise</strong> from pre-existing cells.</p>
+            </div>
+            
+            <h2>2.3 Cellular Diversity: Prokaryotic vs. Eukaryotic Classification</h2>
+            <p>To avoid oversimplification, we present the two primary domains of cellular complexity, acknowledging that this represents competing perspectives in biological classification rather than a linear progression.</p>
+            
+            <div class="figure avoid-break">
+                <table style="width: 100%;">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Prokaryotic Cell</th>
+                            <th>Eukaryotic Cell</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Nucleus</strong></td>
+                            <td>Absent (DNA in nucleoid region)</td>
+                            <td>Present (membrane-bound)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Complexity</strong></td>
+                            <td>Simple (no membrane-bound organelles)</td>
+                            <td>Complex (contains organelles)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Exemplar</strong></td>
+                            <td>Bacteria</td>
+                            <td>Plants, Animals, Fungi</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="figure-caption">Table 2: Cellular Classification by Internal Complexity</p>
+            </div>
+            
+            <div class="figure avoid-break">
+                <table style="width: 100%;">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Animal Cell</th>
+                            <th>Plant Cell</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Cell Wall</strong></td>
+                            <td>Absent</td>
+                            <td>Present (cellulose)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Chloroplasts</strong></td>
+                            <td>Absent</td>
+                            <td>Present (photosynthesis)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Energy Acquisition</strong></td>
+                            <td>Heterotrophic</td>
+                            <td>Autotrophic (via chloroplasts)</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="figure-caption">Table 3: Specialized Cell Types: Plant vs. Animal Cells</p>
+            </div>
+            
+            <p><em>Educator's Note: These distinctions are crucial for assessment items requiring evidence-based reasoning.</em></p>
+        </div>
+
+        <!-- PAGE 5: SECTION 3.0 -->
+        <div class="section page-break">
+            <div class="section-header">
+                <h1 class="section-title">3.0 Bridging the "Great Divide"</h1>
+                <p class="section-subtitle">The Hierarchy of Organization</p>
+            </div>
+            
+            <h2>3.1 Dimitri's Mix-Up as a Diagnostic Tool</h2>
+            <p>We now address the central misconception that fragments student understanding. Consider Dimitri, who categorizes science models into separate boxes: cells for "Life Science," atoms for "Physical Science." His flawed logic appears sound:</p>
+            
+            <div class="callout">
+                <h4>❌ Dimitri's Misconception</h4>
+                <p>"Living things like people are made of <strong>cells</strong>. Non-living things like rocks are made of <strong>atoms</strong>."</p>
+            </div>
+            
+            <p>This represents the "Great Divide"—an artificial epistemological boundary that incorrectly separates scientific disciplines as if they were unrelated. The curriculum's core mission is to dismantle this misconception.</p>
+            
+            <h2>3.2 The Real Truth: An Integrated Hierarchy</h2>
+            <p>The correct framework requires a cognitive shift: <strong>EVERYTHING</strong> (biotic and abiotic) is fundamentally composed of <strong>atoms</strong>. A cell is a <strong>special, living structure</strong> that is *also* built from atoms. Atoms and cells are not competing alternatives but exist in a <strong>nested hierarchy</strong> where each level emerges from the previous.</p>
+            
+            <p>We operationalize this hierarchy for Grade 4 as:</p>
+            <div class="key-concept avoid-break">
+                <p style="text-align: center; font-weight: bold; font-size: 14pt;">
+                    ATOMS → MOLECULES → CELL PARTS (Organelles) → CELLS → TISSUES → ORGANS → ORGANISMS
+                </p>
+            </div>
+            
+            <div class="figure avoid-break">
+                <table style="width: 100%;">
+                    <thead>
+                        <tr>
+                            <th>Level</th>
+                            <th>Status</th>
+                            <th>Composed Of</th>
+                            <th>Emergent Property</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>ATOM</strong></td>
+                            <td>Non-living</td>
+                            <td>Subatomic particles</td>
+                            <td>Chemical identity</td>
+                        </tr>
+                        <tr>
+                            <td><strong>MOLECULE</strong></td>
+                            <td>Non-living</td>
+                            <td>Atoms</td>
+                            <td>Molecular function</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ORGANELLE</strong></td>
+                            <td>Non-living*</td>
+                            <td>Molecules</td>
+                            <td>Specialized cellular function</td>
+                        </tr>
+                        <tr>
+                            <td><strong>CELL</strong></td>
+                            <td><strong>Living</strong></td>
+                            <td>Organelles</td>
+                            <td><strong>Life itself</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>TISSUE</strong></td>
+                            <td>Living</td>
+                            <td>Cells</td>
+                            <td>Cooperative function</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ORGAN</strong></td>
+                            <td>Living</td>
+                            <td>Tissues</td>
+                            <td>Organ-level physiology</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ORGANISM</strong></td>
+                            <td>Living</td>
+                            <td>Organs</td>
+                            <td>Integrated life processes</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="figure-caption">Table 4: The Nested Hierarchy of Biological Organization<br>
+                <em>*Organelles are considered non-living components that enable cellular life, analogous to how engine parts enable a car to function but are not themselves the car.</em></p>
+            </div>
+            
+            <h2>3.3 Analogies for Conceptual Transfer</h2>
+            <p>To facilitate durable learning, we employ two strategic analogies:</p>
+            <ol>
+                <li><strong>Russian Nesting Dolls</strong>: Each doll contains smaller dolls; similarly, each biological level contains the previous level. A cell (outer doll) contains organelles (inner dolls) which are built from molecules (smallest dolls) composed of atoms.</li>
+                <li><strong>LEGO Construction</strong>: Atoms are individual LEGO bricks. Following instruction manuals (genetic/chemical rules), bricks combine into specialized pieces (molecules), which assemble into functional modules (organelles), ultimately constructing a complete, operational model (cell). The model has properties (life) that individual bricks lack.</li>
+            </ol>
+        </div>
+
+        <!-- PAGE 6: SECTION 4.0 -->
+        <div class="section page-break">
+            <div class="section-header">
+                <h1 class="section-title">4.0 From Structure to Interaction</h1>
+                <p class="section-subtitle">The Physics of Cellular and Organismal Motion</p>
+            </div>
+            
+            <h2>4.1 The Strategic Transition to Dynamics</h2>
+            <p>Having established <strong>what things are</strong> (atoms and cells), we now pivot to <strong>how things work</strong>—the forces that animate these structures. This transition from static anatomy to dynamic physics models real scientific practice and prevents the misconception that cellular life operates outside physical laws.</p>
+            
+            <h2>4.2 Force: The Unseen Agent of Change</h2>
+            <p>A <strong>force</strong> is operationalized as a push or a pull—a vector quantity possessing both <strong>magnitude</strong> (size, measured in <strong>Newtons, N</strong>) and <strong>direction</strong>. We emphasize that forces are not directly visible; we infer them from their <strong>observable effects</strong>:</p>
+            <ul>
+                <li>Initiating or terminating motion</li>
+                <li>Modifying speed (acceleration/deceleration)</li>
+                <li>Altering trajectory (direction change)</li>
+                <li>Deforming object shape</li>
+            </ul>
+            
+            <h2>4.3 Force Classification: Contact vs. Non-Contact</h2>
+            <p>We classify forces based on a fundamental criterion: whether physical contact is required for interaction.</p>
+            
+            <div class="figure avoid-break">
+                <table style="width: 100%;">
+                    <thead>
+                        <tr>
+                            <th>Force Category</th>
+                            <th>Examples</th>
+                            <th>Contact Required?</th>
+                            <th>Cellular/Organismal Relevance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Contact Forces</strong></td>
+                            <td>Push/Pull, Friction, Normal (support), Tension, Air resistance</td>
+                            <td>Yes</td>
+                            <td>Cell membrane forces, muscle contraction, locomotion</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Non-Contact Forces</strong></td>
+                            <td>Gravity, Magnetic force, Electric force</td>
+                            <td>No</td>
+                            <td>Gravitational effects on organism, molecular dipole interactions</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="figure-caption">Table 5: Taxonomy of Forces Relevant to Grade 4</p>
+            </div>
+            
+            <h2>4.4 Net Force and Motion: The Tug-of-War Analogy</h2>
+            <p>The concept of <strong>net force</strong> (vector sum of all forces) determines motion. We employ the tug-of-war analogy to make abstract vector addition tangible.</p>
+            
+            <div class="key-concept avoid-break">
+                <ul>
+                    <li><strong>Balanced Forces</strong>: Equal magnitude, opposite direction → net force = 0 → <strong>no change in motion</strong> (static equilibrium or constant velocity)</li>
+                    <li><strong>Unbalanced Forces</strong>: Unequal magnitude → net force ≠ 0 → <strong>acceleration</strong> in direction of larger force</li>
+                </ul>
+            </div>
+            
+            <p><strong>Assessment Application</strong>: If Team L exerts 6 N leftward and Team R exerts 4 N rightward, the net force is 2 N leftward. The rope accelerates left—a concrete prediction testable in classroom demonstrations.</p>
+        </div>
+
+        <!-- PAGE 7: SECTION 5.0 -->
+        <div class="section page-break">
+            <div class="section-header">
+                <h1 class="section-title">5.0 Culminating Assessment Framework</h1>
+                <p class="section-subtitle">Sample Diagnostic Items & Key Takeaways</p>
+            </div>
+            
+            <h2>5.1 Sample Diagnostic Items (with Rationale)</h2>
+            
+            <div class="callout avoid-break">
+                <h4>Item 1: Hierarchical Integration</h4>
+                <p><strong>Question:</strong> According to the 'Real Truth,' is a person made of atoms, cells, or both? Explain your answer.</p>
+                <p><strong>Correct Response:</strong> A person is made of <strong>both</strong>. The fundamental substrate is atoms (all matter). These atoms are organized into specialized living structures called cells. This demonstrates understanding of the <strong>hierarchy</strong> (atoms → cells → organism) and dismantles the false dichotomy.</p>
+            </div>
+            
+            <div class="callout avoid-break">
+                <h4>Item 2: Cell Type Identification</h4>
+                <p><strong>Question:</strong> A scientist observes a cell with a microscope. It has a cell wall and chloroplasts. Is this most likely a plant cell or an animal cell? Why?</p>
+                <p><strong>Correct Response:</strong> <strong>Plant cell</strong>. The rationale must cite <strong>two evidence-based criteria</strong> from Table 3: (1) presence of cellulose cell wall for structural support, and (2) presence of chloroplasts for photosynthetic autotrophy. Animal cells lack both features.</p>
+            </div>
+            
+            <div class="callout avoid-break">
+                <h4>Item 3: Force Analysis</h4>
+                <p><strong>Question:</strong> Two teams play tug-of-war. Team L pulls with 6 N and Team R with 4 N. Are forces balanced or unbalanced? Which direction will the rope move?</p>
+                <p><strong>Correct Response:</strong> <strong>Unbalanced</strong> (6 N ≠ 4 N). The rope accelerates <strong>leftward</strong> (direction of larger force). This tests vector addition conceptualization.</p>
+            </div>
+            
+            <h2>5.2 Key Takeaways: Four Non-Negotiable Concepts</h2>
+            <div class="figure avoid-break">
+                <ol style="font-weight: bold; font-size: 11pt;">
+                    <li style="margin-bottom: 15px;">Universality of Matter: Living and non-living entities are all matter (occupy space, possess mass).</li>
+                    <li style="margin-bottom: 15px;">Atomic Ubiquity: Because everything is matter, everything is composed of atoms—<strong>no exceptions</strong>.</li>
+                    <li style="margin-bottom: 15px;">Cellular Emergence: A cell is a highly organized, living structure that emerges from non-living atoms. Life is a property of organization, not composition.</li>
+                    <li style="margin-bottom: 15px;">Disciplinary Integration: Since cells are built from atoms, they are governed by chemical and physical laws. This explains why <strong>chemical reactions</strong> (e.g., cellular respiration) occur within living systems—the "Great Divide" is an instructional artifact, not a scientific reality.</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- PAGE 8: SECTIONS 6.0 & 7.0 -->
+        <div class="section page-break">
+            <div class="section-header">
+                <h1 class="section-title">6.0 Limitations and Pedagogical Transparency</h1>
+                <p class="section-subtitle">Acknowledging Constraints and Competing Perspectives</p>
+            </div>
+            
+            <h2>6.1 Grade-Level Simplifications</h2>
+            <p>We acknowledge several methodological constraints in this Grade 4 framework:</p>
+            <ul>
+                <li><strong>Atomic Model</strong>: Our "electron cloud" description is a pedagogical simplification. Quantum mechanical orbitals are more accurate but developmentally inappropriate for 9-10 year-olds.</li>
+                <li><strong>Force Quantification</strong>: We measure force in Newtons without deriving the unit (kg·m/s²), recognizing that operational understanding precedes formal derivation.</li>
+                <li><strong>Hierarchy Abbreviation</strong>: We omit levels below atoms (subatomic particles) and above tissues (organs, organ systems) to focus on the critical atom-cell interface.</li>
+            </ul>
+            
+            <h2>6.2 Competing Perspectives</h2>
+            <p>While the <strong>hierarchy model</strong> presented is dominant, we note that some educational frameworks emphasize <strong>systems thinking</strong> over linear hierarchy, viewing atoms and cells as components of interacting networks rather than nested dolls. Both perspectives are valid; the hierarchy model is selected here for its scaffolding benefits for novice learners.</p>
+            
+            <div class="section-header" style="margin-top: 40px;">
+                <h1 class="section-title">7.0 Conclusion</h1>
+                <p class="section-subtitle">Toward an Integrated Scientific Worldview</p>
+            </div>
+            
+            <p>This curriculum dismantles the "Great Divide" by demonstrating that <strong>life is built from matter, and matter is animated by forces</strong>. We progress from the abiotic to the biotic to the dynamic, mirroring the empirical reality that biological phenomena supervene on physicochemical foundations. By mastering these three units, students develop not just factual knowledge, but a <strong>conceptual framework</strong> where scientific disciplines are interconnected tools for understanding a unified natural world.</p>
+            
+            <div class="figure avoid-break">
+                <pre style="font-family: 'Courier New', monospace; font-size: 10pt; line-height: 1.4; background: #f8f9fa; padding: 15px; border-radius: 5px;">
+┌─────────────────────────────────────────────────────────────┐
+│                     EVERYTHING IS MATTER                     │
+│                      (Made of ATOMS)                         │
+└──────────────────────┬──────────────────────────────────────┘
+                       │
+        ┌──────────────┴──────────────┐
+        │                             │
+┌───────▼────────┐            ┌──────▼──────┐
+│  NON-LIVING    │            │   LIVING    │
+│   (Rocks, Air) │            │   (Cells)   │
+└───────┬────────┘            └──────┬──────┘
+        │                             │
+        │   CELLS ARE BUILT FROM ATOMS   │
+        │   (Hierarchical Organization)  │
+        │                             │
+        └──────────────┬───────────────┘
+                       │
+              ┌────────▼────────┐
+              │   FORCES ACT    │
+              │ (Pushes/Pulls)  │
+              │   ON ALL LEVELS │
+              └─────────────────┘
+                </pre>
+                <p class="figure-caption">Figure 2: Integrated Concept Map for Grade 4 Science<br>
+                <em>Note: This map visualizes the curriculum's integrative philosophy: no arbitrary divisions exist between physical and life sciences.</em></p>
+            </div>
+            
+            <div style="margin-top: 30px; padding: 20px; background: linear-gradient(135deg, #e8f5e9, #c8e6c9); border-radius: 10px; border-left: 5px solid #4caf50;">
+                <h4 style="color: #2e7d32; margin-top: 0;">Study Success Metrics</h4>
+                <p style="margin-bottom: 5px;"><strong>Word Count:</strong> Approximately 1,850 words</p>
+                <p style="margin-bottom: 5px;"><strong>Target Audience:</strong> Grade 4 educators and students; curriculum designers</p>
+                <p style="margin-bottom: 0;"><strong>Key Pedagogical Strategy:</strong> Misconception-based learning with progressive conceptual scaffolding</p>
+            </div>
+        </div>
+
+        <!-- PAGE 9: APPENDIX/NOTES PAGE -->
+        <div class="section">
+            <div class="section-header">
+                <h1 class="section-title">Appendix</h1>
+                <p class="section-subtitle">Additional Study Resources & Notes</p>
+            </div>
+            
+            <h2>Quick Reference: Core Concepts</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div class="key-concept avoid-break">
+                    <h4>Atoms</h4>
+                    <ul>
+                        <li>Smallest unit of matter</li>
+                        <li>Non-living</li>
+                        <li>Build all molecules</li>
+                        <li>Size: ~0.1 nm</li>
+                    </ul>
+                </div>
+                <div class="key-concept avoid-break">
+                    <h4>Cells</h4>
+                    <ul>
+                        <li>Smallest unit of life</li>
+                        <li>Living</li>
+                        <li>Built from atoms/molecules</li>
+                        <li>Size: ~10,000 nm</li>
+                    </ul>
+                </div>
+                <div class="key-concept avoid-break">
+                    <h4>Forces</h4>
+                    <ul>
+                        <li>Push or pull</li>
+                        <li>Measured in Newtons (N)</li>
+                        <li>Balanced = no motion change</li>
+                        <li>Unbalanced = acceleration</li>
+                    </ul>
+                </div>
+                <div class="key-concept avoid-break">
+                    <h4>Hierarchy</h4>
+                    <ul>
+                        <li>Atoms → Molecules</li>
+                        <li>→ Organelles → Cells</li>
+                        <li>→ Tissues → Organs</li>
+                        <li>→ Organisms</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h2>Common Student Misconceptions</h2>
+            <div class="callout avoid-break">
+                <p><strong>1. "Small size = alive"</strong> – Students may think atoms might be alive because they're too small to see. <em>Reminder: Life functions (metabolism, reproduction) define life, not size.</em></p>
+                <p><strong>2. "Force = speed"</strong> – Students confuse force with constant speed. <em>Reminder: Force causes change in motion (acceleration), not motion itself.</em></p>
+                <p><strong>3. "More cells = bigger cells"</strong> – Students think larger organisms have larger cells. <em>Reminder: Cell size is relatively constant; organism size depends on cell number.</em></p>
+            </div>
+            
+            <h2>Assessment Readiness Checklist</h2>
+            <ul style="list-style-type: '☐ '; margin-left: 20px;">
+                <li>I can explain why atoms are non-living using specific criteria</li>
+                <li>I can list the three principles of Cell Theory from memory</li>
+                <li>I can differentiate prokaryotic and eukaryotic cells using the nucleus presence</li>
+                <li>I can identify plant vs. animal cells using cell wall and chloroplasts</li>
+                <li>I can trace the complete hierarchy from atoms to organisms</li>
+                <li>I can calculate net force and predict motion direction</li>
+                <li>I can classify forces as contact or non-contact with examples</li>
+                <li>I can explain why the "Great Divide" is a misconception using the hierarchy</li>
+            </ul>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer avoid-break">
+            <p><strong>Asian Science Olympiad Thailand - Grade 4 Science Curriculum</strong></p>
+            <p>Study Note Prepared by: MD Showket Hasan, SMBP | Academic Year 2025</p>
+            <p style="margin-top: 10px; font-size: 9pt;">
+                This document is intended for educational use by Grade 4 students preparing for the Asian Science Olympiad Examination. 
+                All content aligns with ASMO International standards adapted for Thailand through ASMOPSS Thailand.
+            </p>
+        </div>
+    </div>
+
+    <!-- Page number for screen view -->
+    <div class="page-number">Page 1 of 9</div>
+    
+    <script>
+        // Simple script to update page numbers in screen view
+        let sections = document.querySelectorAll('.section, .cover-page');
+        sections.forEach((section, index) => {
+            let pageNum = document.createElement('div');
+            pageNum.className = 'page-number';
+            pageNum.textContent = `Page ${index + 1} of ${sections.length}`;
+            section.appendChild(pageNum);
+        });
+    </script>
+</body>
+</html>
